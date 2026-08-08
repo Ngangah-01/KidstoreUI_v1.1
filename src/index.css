@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+*{
+    box-sizing: border-box;
+}
+
+html, body{
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* safety net */
+}
+
+#root{
+    background-color: #f0f0f8;
+    padding: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 1200px){
+    #root{
+        flex-direction: row;
+        align-items: stretch;
+        height: 100vh;
+        overflow: hidden;
+    }
+}
+
+.side-nav {
+  background:
+    radial-gradient(ellipse 90% 55% at 0% 0%, rgba(145, 126, 250, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 100%, rgba(97, 95, 255, 0.12), transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 247, 252, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 40px -28px rgba(97, 95, 255, 0.45),
+    0 8px 24px -18px rgba(15, 23, 42, 0.18);
+}
+
+aside nav .side-nav-link.active {
+  background: linear-gradient(125deg, #615fff 0%, #7b74ff 48%, #917efa 100%);
+  color: white;
+}
+
+aside nav hr {
+  background: linear-gradient(90deg, #ffffff 0%, #cfcfcf83 20%, #cfcfcf83 80%, #ffffff 100%);
+}
+main.expand{
+    transition: flex-grow ease;
+}
+/* removing the scrollbar */
+::-webkit-scrollbar {
+    display: none;
+}
+::-webkit-scrollbar-track {
+    background: #f0f0f8;
+}
+::-webkit-scrollbar-thumb {
+    background: #615fff;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #917efa;
+}
+::-webkit-scrollbar-thumb:active {
+    background: #917efa;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #917efa;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: #917efa;
+}
+
+/* ── Auth page ─────────────────────────────────────────── */
+
+.auth-page {
+  font-family: 'Quicksand', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(145, 126, 250, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 80%, rgba(97, 95, 255, 0.14), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(243, 230, 216, 0.55), transparent 60%),
+    #f0f0f8;
+}
+
+.auth-ambient {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(97, 95, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, black, transparent);
+}
+
+.auth-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.auth-submit {
+  background: linear-gradient(120deg, #615fff, #917efa);
+  box-shadow: 0 10px 24px -10px rgba(97, 95, 255, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow: 0 14px 28px -10px rgba(97, 95, 255, 0.75);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-pill-thumb {
+  transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-mobile-pane.auth-enter-from-right {
+  animation: authSlideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-mobile-pane.auth-enter-from-left {
+  animation: authSlideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-mobile-pane .auth-field {
+  animation: authFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+}
+
+@keyframes authSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authFieldIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Desktop sliding overlay shell */
+.auth-desktop-shell {
+  position: relative;
+}
+
+.auth-form-side {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.55s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 1.25rem 1.25rem;
+  overflow: hidden;
+}
+
+.auth-form-login {
+  left: 0;
+  z-index: 2;
+}
+
+.auth-form-signup {
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  transform: translateX(20%);
+  pointer-events: none;
+}
+
+.auth-form-wrap {
+  width: 100%;
+  max-width: 360px;
+  padding: 0.5rem 0;
+}
+
+.auth-form-wrap-signup {
+  max-width: 380px;
+}
+
+.auth-desktop.is-signup .auth-form-login {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-20%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.auth-desktop.is-signup .auth-form-signup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(100%);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.auth-desktop.is-signup .auth-form-signup .auth-field {
+  animation: authFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 220ms);
+}
+
+.auth-desktop.is-login .auth-form-login .auth-field {
+  animation: authFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+}
+
+.auth-overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 100;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0 32px 32px 0;
+}
+
+.auth-desktop.is-signup .auth-overlay-layer {
+  transform: translateX(-100%);
+  border-radius: 32px 0 0 32px;
+}
+
+.auth-overlay-slider {
+  position: relative;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  display: flex;
+  background: linear-gradient(135deg, #615fff 0%, #7b6ff5 42%, #917efa 100%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-desktop.is-signup .auth-overlay-slider {
+  transform: translateX(50%);
+}
+
+.auth-overlay-panel {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-overlay-panel::before {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  top: -80px;
+  right: -60px;
+}
+
+.auth-overlay-panel::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  bottom: -40px;
+  left: -30px;
+}
+
+.auth-overlay-content {
+  position: relative;
+  z-index: 1;
+  max-width: 320px;
+  text-align: left;
+}
+
+.auth-overlay-left,
+.auth-overlay-right {
+  transform: none;
+}
+
+.auth-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background: transparent;
+  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.auth-ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: white;
+  transform: translateY(-1px);
+}
+
+.auth-alert {
+  animation: authFieldIn 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-pill-thumb,
+  .auth-form-side,
+  .auth-overlay-layer,
+  .auth-overlay-slider,
+  .auth-overlay-left,
+  .auth-overlay-right,
+  .auth-submit {
+    transition: none !important;
+  }
+
+  .auth-mobile-pane.auth-enter-from-right,
+  .auth-mobile-pane.auth-enter-from-left,
+  .auth-field,
+  .auth-alert {
+    animation: none !important;
+  }
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.7rem 0.8rem;
+  color: #1f2937;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus,
+.admin-field select:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
