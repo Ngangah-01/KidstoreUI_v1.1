@@ -54,8 +54,12 @@ function ProductCard({ product }) {
     try {
       await toggleItem(product);
       setMessage(saved ? 'Removed from wishlist' : 'Saved to wishlist');
+      setTimeout(() => {
+        setMessage('');
+      }, 3000);
     } catch (err) {
       setMessage(err.message || 'Could not update wishlist.');
+      setTimeout(() => setMessage(''),5000);
     } finally {
       setSaving(false);
     }
